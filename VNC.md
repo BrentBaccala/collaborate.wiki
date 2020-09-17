@@ -25,7 +25,7 @@ I currently use the `ssvnc` viewer and the `tightvnc` server.
 
 - **TightVNC**
 
-  Hosted at [https://tightvnc.com]
+  Hosted at https://tightvnc.com
 
 - **TigerVNC**
 
@@ -33,7 +33,7 @@ I currently use the `ssvnc` viewer and the `tightvnc` server.
 
 - **Enhanced TightVNC Viewer**
 
-  Home page: [http://www.karlrunge.com/x11vnc/ssvnc.html]
+  Home page: http://www.karlrunge.com/x11vnc/ssvnc.html
 
   Available in Ubuntu repository as package `ssvnc`.
 
