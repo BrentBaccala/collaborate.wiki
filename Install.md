@@ -121,14 +121,19 @@
 
 1. Use the following one-line config for the teacher account's `.fvwm/config` file:
 
-   `PipeRead 'python3 -m vnc_collaborate print teacher_fvwm_config'`
+   `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
 
    The FVWM config is shipped with the Python package, and this pulls in the config
    without having to hard-wire the location where the package is installed.
 
-   At the moment, there isn't much privilege separation between a teacher account and a student account.
-   A teacher account is only a teacher account by virtue of using the teacher FVWM config.
+   As explained below, I suggest putting a copy of this file into `/etc/skel/.fvwm/config` so it
+   gets copied by default to all new users.
 
+   There is no longer any different between the config files for student and teacher accounts.
+   The scripts detect at runtime whether the user has Big Blue Button moderator privilege
+   and selects the appropriate configuration automatically.
+
+   At the moment, there isn't much privilege separation between a teacher account and a student account.
    Since we need to use the same VNC password for all desktops at the moment, it isn't that hard
    for a student to access the teacher's desktop anyway.
 
@@ -204,7 +209,9 @@
    should be copied to all of the student home directories in `/etc/skel`.  I find it
    particularly useful to put a copy of the `.vnc/passwd` file there (in `/etc/skel/.vnc/passwd`),
    making sure to set the permissions of `/etc/skel/.vnc` to 700 and `/etc/skel/.vnc/passwd` to 600,
-   as well as `/etc/skel/.fvwm/config` (pick one of the two options outlined below).
+   as well as `/etc/skel/.fvwm/config`:
+
+   `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
 
 1. Create UNIX user accounts for the students.  No passwords need be set.
 
@@ -265,22 +272,4 @@
    The widget contains mute and deaf controls for that single student, as well as a "hand" icon that does
    not interface with Big Blue Button at all, but is visible from the teacher overview when it is clicked.
 
-   This widget is available as a menu option in the standard student FVWM config (see below).
-
-1. The student desktops also need a window manager of some kind.  FVWM is not required, since it doesn't
-   have to support any special features like "teacher mode".  If FVWM is used, two student
-   FVWM configs are provided:
-
-   1. A standard FVWM config.  The following command can be placed
-      in the student's `.fvwm/config` file, or in `/etc/skel/.fvwm/config`:
-
-      `PipeRead 'python3 -m vnc_collaborate print student_fvwm_config'`
-
-   1. A minimalist FVWM config that offers very few options to the student.  The following command can be placed
-      in the student's `.fvwm/config` file, or in `/etc/skel/.fvwm/config`:
-
-      `PipeRead 'python3 -m vnc_collaborate print student_sandbox_fvwm_config'`
-
-   If FVWM is used with a different config, I recommend at least setting `EdgeScroll 0 0`, since edge
-   scrolling (panning to a new desktop when the mouse hits the edge of the display) doesn't work
-   very well on VNC desktops.
+   This widget is available as a menu option in the standard student FVWM config.
