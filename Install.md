@@ -36,39 +36,39 @@
 
 1. Install and activate the modified HTML 5 client (needed to get the remote desktop function)
 
-  1. In the repository clone's bigbluebutton-html5 directory, run `npm install npm-force-resolutions`, then `npm install`
+   1. In the repository clone's bigbluebutton-html5 directory, run `npm install npm-force-resolutions`, then `npm install`
 
-     This downloads and installs the various node.js dependencies.
+      This downloads and installs the various node.js dependencies.
 
-  1. We also need `meteor npm install --save bowser` at the moment
+   1. We also need `meteor npm install --save bowser` at the moment
 
-  1. Install Meteor: `curl https://install.meteor.com/ | sh`
+   1. Install Meteor: `curl https://install.meteor.com/ | sh`
 
-  1. Select Meteor 1.8: `meteor update --allow-superuser --release 1.8`
+   1. Select Meteor 1.8: `meteor update --allow-superuser --release 1.8`
 
-  1. Update the Kurento URL in the settings file:
+   1. Update the Kurento URL in the settings file:
 
-     ``WSURL=`yq r /usr/share/meteor/bundle/programs/server/assets/app/config/settings.yml public.kurento.wsUrl` ``
+      ``WSURL=`yq r /usr/share/meteor/bundle/programs/server/assets/app/config/settings.yml public.kurento.wsUrl` ``
 
-     `sed -i.bak "s|\bHOST\b|$WSURL|" private/config/settings.yml`
+      `sed -i.bak "s|\bHOST\b|$WSURL|" private/config/settings.yml`
 
-  1. Install Meteor dependencies: `meteor npm install`
+   1. Install Meteor dependencies: `meteor npm install`
 
-  1. Shut down the standard bbb-html5 service
+   1. Shut down the standard bbb-html5 service
 
-     `sudo systemctl stop bbb-html5`
+      `sudo systemctl stop bbb-html5`
 
-     `sudo systemctl disable bbb-html5` (prevents it from starting again on boot)
+      `sudo systemctl disable bbb-html5` (prevents it from starting again on boot)
 
-  1. In the clone's bigbluebutton-html5 directory, run `npm start`
+   1. In the clone's bigbluebutton-html5 directory, run `npm start`
 
-     You should now have a working Big Blue Button installation with a new menu option to "share remote desktop".
+      You should now have a working Big Blue Button installation with a new menu option to "share remote desktop".
 
-     To keep `npm start` running, I either run it in a `screen` session, or install `pm2` and run it like this:
+      To keep `npm start` running, I either run it in a `screen` session, or install `pm2` and run it like this:
 
-     `pm2 start npm -- start`
+      `pm2 start npm -- start`
 
-     `pm2` can be made persistent pretty easily (run `pm2 startup` for instructions)
+      `pm2` can be made persistent pretty easily (run `pm2 startup` for instructions)
 
 1. Install and activate the modified Scala server (needed to get the signed JSON Web Tokens used
    to authenticate the remote desktops)
