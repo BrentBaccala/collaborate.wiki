@@ -259,12 +259,13 @@
            send_timeout 6h;
    }
    ```
+   ...and restart nginx (`sudo systemctl restart nginx`)
 
 1. At this point, all the desktops configured in SQL should be working.
 
    From a Big Blue Button session, "share remote desktop" and use the URL `wss://HOST/vnc/{jwt}`
 
-   If you're didn't setup the proxy in the previous step, use `wss://HOST:PORT/{jwt}`
+   If you didn't setup the proxy in the previous step, use `wss://HOST:PORT/{jwt}`
 
    If you get `handler exception: [Errno 13] Permission denied` from the `websockify`
    (you'd have to run it without the `-D` option to see any messages from it at all),
