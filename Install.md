@@ -73,16 +73,35 @@
 1. Install and activate the modified Scala server (needed to get the signed JSON Web Tokens used
    to authenticate the remote desktops)
 
-   1. Follow the Big Blue Button installation instructions to install the Scala build tools, bbb-common-message,
-      and akka-bbb-apps
+   1. Follow the Big Blue Button installation instructions to install the Scala build tools, something like this:
 
-   1. Stop the Scala server
+      ```
+      sudo apt-get install git-core ant ant-contrib openjdk-8-jdk-headless
+      export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+      curl -s "https://get.sdkman.io" | bash
+      source "/home/baccala/.sdkman/bin/sdkman-init.sh"
+      sdk install gradle 5.5.1
+      sdk install grails 3.3.9
+      sdk install sbt 1.2.8
+      sdk install maven 3.5.0
+      ```
 
-      `sudo systemctl stop bbb-apps-akka`
+   1. If you're running Big Blue Button 2.3 on Ubuntu 18, make sure you select Java 8:
 
-      `sudo systemctl disable bbb-apps-akka` (prevents it from starting again on boobt)
+      `sudo update-java-alternatives --set /usr/lib/jvm/java-1.8.0-openjdk-amd64`
 
-   1. Run the modified Scala server.  From `akka-bbb-apps` directory, `./run.sh`
+   1. Build bbb-common-message:
+
+      ```
+      cd bbb-common-message
+      ./deploy.sh
+      ```
+
+   1. In the `akka-bbb-apps` directory, ensure that the development Scala server gets the same API key as the production server:
+
+      `cp /usr/share/bbb-apps-akka/conf/application.conf src/universal/conf/application.conf`
+
+   1. Build and run the modified Scala server.  From `akka-bbb-apps` directory, `./run.sh`
 
 1. Now clone this repository, and from its directory...
 
@@ -123,9 +142,10 @@
    1. A terminal; `sudo apt install gnome-terminal`
    1. A web browser; `sudo apt install firefox`
    1. A whiteboard; `sudo apt install xournal`
+   1. The DBUS server: `sudo apt install dbus-x11`
    1. anything else you'd like to run on your desktops
 
-1. Put the following one-line config in `/etc/skel.fvwm/config`:
+1. Put the following one-line config in `/etc/skel/.fvwm/config`:
 
    `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
 
@@ -149,7 +169,7 @@
 
    `adduser BrentBaccala bigbluebutton`
 
-1. Create UNIX user accounts for the students.  No passwords need be set.
+1. Create UNIX user accounts for the students.  No passwords need be set; no special group is required.
 
 1. Configure a Postgres table to map the Big Blue Button users to UNIX useres.
 
@@ -157,7 +177,7 @@
    is currently hard-wired into the package for Postgres authentication,
    so it's best to install Greenlight
    and create this role using a tool like `psql` or `pgadmin3`
-   (authenticate using the credentials in the Greenlight `.env` file):
+   (authenticate using the credentials in the `greenlight/.env` file):
 
    `CREATE ROLE vnc LOGIN PASSWORD 'vnc';`
 
@@ -175,6 +195,10 @@
 
 1. Use `psql` or `pgadmin3` to add entries into the `VNCusers` table
    mapping the Big Blue Button names to the UNIX usernames.
+
+   `psql` requires SQL commands something like:
+
+   `INSERT INTO VNCusers (VNCuser, UNIXuser) VALUES ('Brent Baccala (DCPS)', 'baccala');`
 
    If they're setup right, run a query and you should see something like this:
 
@@ -219,11 +243,29 @@
    servers must be started in some other way.  The scripts also expect the VNC desktops to be available
    via UNIX domain sockets in `/run/vnc`; this is what `socat` is used for (see `websockify.py`)
 
+1. If you want to connect via port 443 instead of port 6101 (required by some firewalls),
+   put the following config fragment in `/etc/bigbluebutton/nginx/vnc.nginx`:
+
+   ```
+   location /vnc/ {
+           proxy_pass https://localhost:6101/;
+
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+           proxy_set_header Connection "Upgrade";
+           proxy_read_timeout 6h;
+           proxy_send_timeout 6h;
+           client_body_timeout 6h;
+           send_timeout 6h;
+   }
+   ```
+   ...and restart nginx (`sudo systemctl restart nginx`)
+
 1. At this point, all the desktops configured in SQL should be working.
 
-   From a Big Blue Button session, "share remote desktop" and use the URL `wss://HOST:PORT/{jwt}`
+   From a Big Blue Button session, "share remote desktop" and use the URL `wss://HOST/vnc/{jwt}`
 
-   If you're following the example, PORT is 6101.
+   If you didn't setup the proxy in the previous step, use `wss://HOST:PORT/{jwt}`
 
    If you get `handler exception: [Errno 13] Permission denied` from the `websockify`
    (you'd have to run it without the `-D` option to see any messages from it at all),

@@ -1,5 +1,34 @@
+`gnome-shell`, the GNOME3 window manager, doesn't work
+with VNC servers because they don't implement the
+X keyboard extension, and it errors out like this:
+
+```
+BrentBaccala@max:~$ gnome-shell
+xkbcommon: ERROR: xkb_x11_keymap_new_from_device: illegal device ID: -1
+xkbcommon: ERROR: xkb_x11_state_new_from_device: illegal device ID: -1
+Segmentation fault
+```
+
+In Ubuntu 16, you can start the `gnome-settings-daemon` by hand
+to make the `gsettings` work for setting menu fonts:
+
+```
+gsettings set org.gnome.desktop.interface font-name 'Monospace 16'
+gsettings set org.gnome.desktop.interface monospace-font-name 'Monospace 16'
+```
+
+In Ubuntu 18, `gnome-terminal`'s copy-and-paste features don't work,
+probably because they require some kind of support from `gnome-shell`,
+so I'm currently using the `tilda` terminal emulator.  I haven't
+figure out how to set the menu fonts in Ubuntu 18.
+
 I'm currently using the FVWM2 window manager to manage the
 system's virtual desktops.
+
+You need to remove the `gnome-session-bin` package to start the
+default window manager (FVWM2 in our case) instead of the GNOME
+session manager, which will error out and leave you a useless desktop
+with no windows and no window manager.
 
 While FVWM2 is an older window manager, it's heavily customizable,
 which suits our purposes well.  Some of its features that I currently
@@ -20,17 +49,20 @@ new user accounts use it by default:
 
    `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
 
-When run, this will detect if the current user is logged into Big Blue
-Button as a moderator, and present the teacher controls if so.
+When run, this will detect if the current user is in the `bigbluebutton`
+group, and present the teacher controls if so.  You need to be in
+the `bigbluebutton` group to get access to the VNC desktop sockets
+and `.Xauthority` files to 
+
 Otherwise, you get the student controls, which are fairly standard.
 
 The current teacher controls are:
 
 - "Teacher Mode", which shifts the
-  desktop into a view showing all of the students (i.e, all of the Big
-  Blue Button users with "viewer" status)
+  desktop into a view showing all of the other desktops
 
-- "Screenshare", which projects the teacher's desktop to all of the students.
+- "Screenshare", which projects the teacher's desktop to all of the
+  other desktops.
 
   A small button appears in the top-right corner during a screenshare.
   Click it to end the screenshare.
