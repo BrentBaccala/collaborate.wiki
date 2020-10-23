@@ -115,9 +115,9 @@
 
 1. Check that `vnc_collaborate` installed correctly: `python3 -m vnc_collaborate` should run with no output and no error
 
-1. Install packages needed to run VNC desktops: `sudo apt install fvwm tightvncserver ssvnc socat`
+1. Install packages needed to run VNC desktops: `sudo apt install fvwm tightvncserver ssvnc socat xdotool`
 
-   Only the window manager (FVWM), the VNC server, the VNC viewer (ssvnc), and `socat` are strictly *required*,
+   Only these packages are strictly *required* (and tigervncserver should be used instead of tightvncserver),
    but some other packages are useful:
 
    1. A terminal; `sudo apt install gnome-terminal`
@@ -163,7 +163,7 @@
 
    Create the table (or view) using the following SQL command:
 
-   `CREATE TABLE VNCusers(VNCuser text, UNIXuser text, PRIMARY KEY (VNCuser));`
+   `CREATE TABLE VNCusers(VNCuser text NOT NULL, UNIXuser text, rfbport integer, PRIMARY KEY (VNCuser));`
 
    The only permission 'vnc' needs is to read this table:
 
@@ -246,9 +246,12 @@
 
    `sudo iptables -A INPUT -p tcp -m tcp --dport 5900:5999 \! -i lo -j DROP`
 
-   Also block student access to the VNC desktops, but root and teacher (UID 1000 in this case) access is required:
+   Also block local access to the VNC desktops, except root access, which is required:
 
-   `sudo iptables -A OUTPUT -p tcp -m tcp --dport 5900:5999 -m owner ! --uid-owner 0 -m owner ! --uid-owner 1000 -j DROP`
+   `sudo iptables -A OUTPUT -p tcp -m tcp --dport 5900:5999 -m owner ! --uid-owner 0 -j DROP`
+
+   Neither of these will be needed once we switch to a newer version of Xtigervnc, which can listen directly
+   on UNIX domain sockets (without using TCP at all) and doesn't require socat to relay UNIX connections to TCP.
 
 1. Drop me a line at `cosine@freesoft.org`.
 
