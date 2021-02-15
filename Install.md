@@ -12,6 +12,18 @@
    I also run this system successfully on a rack-mount server (12 cores, 96 GB RAM) at my
    home using a broadband Internet link.
 
+   bigbluebutton.org recommends the following minimum requirements:
+
+   * 16 GB of memory with swap enabled
+   * 8 CPU cores, with high single-thread performance
+   * 500 GB of free disk space (or more) for recordings, or 50GB if session recording is disabled on the server.
+   * TCP ports 80 and 443 are accessible
+   * UDP ports 16384 - 32768 are accessible
+   * 250 Mbits/sec bandwidth (symmetrical) or more
+   * TCP port 80 and 443 are not in use by another web application or reverse proxy
+   * A hostname (such as bbb.example.com) for setup of a SSL certificate
+   * Dedicated (bare metal) hardware
+
 1. Configure DNS
 
    All major web browsers limit WebRTC audio and video connections to SSL-enabled sites.
