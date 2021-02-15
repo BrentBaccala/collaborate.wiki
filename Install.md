@@ -50,6 +50,12 @@
 
    `wget -O- -q https://raw.githubusercontent.com/BrentBaccala/bbb-install/master/bbb-install.sh | sudo bash -s -- -h`
 
+   At the end of the install process, you'll currently get a warning message like this:
+
+   `Kurento will try to connect to 54.198.243.151 but FreeSWITCH is listening on 127.0.0.1 for port 5066`
+
+   Ignore this.  This is a known bug that currently prevents use of the "Listen Only" mode in the video conference.
+
 1. Configure authentication into Big Blue Button
 
    There are several ways to do this.
