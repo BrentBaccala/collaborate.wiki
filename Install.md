@@ -31,6 +31,9 @@
    While the Big Blue Button install script can automatically obtain an SSL certificate
    for you, it can not provision a DNS name and ensure that it points to your server.
 
+   It is important to complete this step before running the install script, or the
+   script will fail when it attempts to obtain an SSL certificate.
+
    See [here](DNS) for more information about this step.
 
 1. Install Big Blue Button
