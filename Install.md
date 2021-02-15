@@ -124,3 +124,7 @@
 
    In particular, I'm changing the design of the scripts fairly frequently right now (February 2021),
    so let me know so I can let **you** know when these instructions change.
+
+Finally, here's a video walk-through of the installation process on an Amazon EC2 instance:
+
+[![AWS installation video](install.png)](https://youtu.be/07hpUigWQyY)
