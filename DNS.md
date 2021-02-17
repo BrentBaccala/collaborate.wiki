@@ -3,8 +3,26 @@
 Before installing a Big Blue Button server, you must already have allocated a DNS name
 and arranged for it to point to the IP address of the server.
 
-Exactly how to do that is beyond the scope of these instructions, but I will explain
-how I do this for my installation.
+Exactly how to do that is somewhat beyond the scope of these instructions, since
+it depends heavily on your DNS provider and your DNS configuration,
+but I will explain several ways that I do this for my installation.
+
+Finding the server's IP address is complicated by two things.  First,
+the server is almost always behind a NAT gateway, so the IP address
+configured on its interface is not the address by which it appears to
+the Internet, and second, that public IP address (at least in the case
+of Amazon Web Services) will change every time the machine is
+restarted.
+
+**1. Static DNS**
+
+The oldest and simplest way is to arrange for your machine to have a static IP address,
+then set your DNS A record to point to that address.  On AWS, this would be done
+by assigning an "Elastic IP Address" to the instance.  AWS does charge extra
+for this service, and I do prefer the flexibility of allowing my IP address to change,
+so while I have used this method, I prefer to avoid it.
+
+**2. Dynamic DNS through Google Domains**
 
 My DNS server is through Google, which supports dynamic DNS (i.e, the IP address can be changed
 using an API).  Here's what my DNS configuration screen looks like:
@@ -15,13 +33,6 @@ I've added the DNS name `collaborate.freesoft.org` as a "Dynamic DNS" record whi
 username and password credentials.
 
 I'll use those credentials to update my DNS record once I know my server's IP address.
-
-Finding the server's IP address is complicated by two things.  First,
-the server is almost always behind a NAT gateway, so the IP address
-configured on its interface is not the address by which it appears to
-the Internet, and second, that public IP address (at least in the case
-of Amazon Web Services) will change every time the machine is
-restarted.
 
 To obtain the server's IP address, I used the `pystun` program, which queries a public
 STUN server to find out its current public IP address.  There are several versions
@@ -70,3 +81,8 @@ through the Internet and appear in the answer to my DNS queries:
     Non-authoritative answer:
     Name:    collaborate.freesoft.org
     Address: 54.196.224.190
+
+**3. Dynamic DNS through Amazon Web Services**
+
+If both your server instance and your DNS service are through Amazon, you can configure
+your instance with permission to update its own DNS record.
