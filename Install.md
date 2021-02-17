@@ -95,57 +95,8 @@
 
    You can install both, since they listen on two different URLs.
 
-1. (The remaining steps assume that you're using `bbb-vnc-collaborate`)
-
-1. Only those packages that are strictly *required* to run remote desktops are now installed,
-   but some other packages are useful:
-
-   1. A terminal; `sudo apt install gnome-terminal`
-   1. The DBUS server: `sudo apt install dbus-x11` (required for gnome-terminal)
-   1. A web browser; `sudo apt install chromium-browser`
-   1. A whiteboard; `sudo apt install xournal`
-   1. anything else you'd like to run on your desktops
-
-1. Put the following one-line config in `/etc/skel/.fvwm/config` (and create the directory `/etc/skel/.fvwm`):
-
-   `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
-
-   This isn't strictly required, but gives you a window manager configuration
-   that I think is better than the default, at least for remote desktops.
-
-1. At this point, the remote desktops should be working.
-
-   From a Big Blue Button session, "share remote desktop" and use the URL `wss://HOST/vnc/{jwt}`.
-   Type the string `{jwt}` into the URL just like it appears - those five characters.
-   No password is required, as the JSON Web Token provides the authentication.
-
-1. Inside the teacher (and the student) desktops, you may want to run `set-gnome-terminal-fonts`
-   to get more convenient control over the display fonts.
-
-   You might want to run `xrandr` to set the display geometry.  I like to use `xrandr --fb 1280x768`.
-   Select "Restart FVWM" after this step so that the window manager recognizes the new geometry.
-
-   You might want to set the default display geometry in `/etc/vnc.conf`.
-
-   You might want to set your screen background color using `xsetroot -solid orange`, for example.
-
-1. To obtain "teacher mode" access (a grid view of all student desktops), add the teacher account
-   to the `bigbluebutton` group, using a command like this:
-
-   `sudo adduser BrentBaccala bigbluebutton`
-
-   Then hide and restore the teacher's desktop to obtain the grid view.
-
-   1. Clicking on a student's desktop brings that desktop full screen and allows interaction with it.
-   1. SHIFT-ALT-Q escapes back to the grid view.  You can also get back to the grid view by
-      hiding and restoring the teacher's remote desktop.
-   1. The right button menu includes a screenshare option that can be used to project any desktop
-      (teacher or student) to all of the other desktops.
-   1. Students (viewers) can be selectively deafed using the right button pull down menu in the grid view.
-      Clicking on a student's desktop undeafs that student, while escaping back to the grid re-deafs
-      them (if they were deafed in the first place).  This feature can be used to facilitate break-out
-      or lab sessions, where the students are working independently and the teacher wishes to speak
-      with them individually.
+1. At this point, the remote desktops should be working.  See the usage instructions
+   for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).
 
 1. Drop me a line at `cosine@freesoft.org`.
 
