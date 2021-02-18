@@ -88,10 +88,14 @@
       a UNIX account and remote desktop, and the teacher can view and interact with
       all of the student desktops.
 
+      *All the students get different desktops, and the teachers can work on any desktop.*
+
    1. `sudo apt install bbb-wss-proxy`
 
       This is a simple proxy that allows connections to existing VNC servers
       without giving out UNIX user accounts.
+
+      *Everybody shares a single desktop, but the teacher can control who can work on it and who can only view it.*
 
    You can install both, since they listen on two different URLs.
 
