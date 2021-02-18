@@ -6,7 +6,7 @@
    Replace `BBB_SERVER` with the DNS name of your Big Blue Button server,
    but type the string `{jwt}` into the URL just like it appears - those five characters.
 
-   See [(`{jwt}` - why is this needed?`)](JWT)
+   See [`{jwt}` - why is this needed?`](JWT)
 
    Use whatever password is required for your VNC desktop, which (by default) should be listening
    on port 5900 on the Big Blue Button server.

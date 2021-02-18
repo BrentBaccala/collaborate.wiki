@@ -7,7 +7,7 @@
    but type the string `{jwt}` into the URL just like it appears - those five characters.
    No password is required, as the JSON Web Token provides the authentication.
 
-   See [(`{jwt}` - why is this needed?`)](JWT)
+   See [`{jwt}` - why is this needed?`](JWT)
 
 1. Inside the desktops, you may want to run `set-gnome-terminal-fonts`
    to get more convenient control over the display fonts.
@@ -20,6 +20,24 @@
    You might want to set your screen background color using `xsetroot -solid orange`, for example.
 
    You might want to set a JPEG as your screen background using `display -window root photo.jpg`, for example.
+
+1. If you want to modify your window manager configuration, take a quick look at `/usr/share/fvwm/default-config/config`.
+   That's the default configuration file, and all it does is load the default configuration from
+   the `vnc_collaborate` module.
+
+   So, put your custom configuration into the `.fvwm/config` file under your home directory,
+   and just start that file with the following line:
+
+   `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
+
+   Add anything you'd like after that.  Or run that python command to see the default config.
+
+1. If you want to change your window manager (GNOME, anyone?), you're out of luck at the moment.
+
+   We use the FVWM window manager to support screensharing between the remote desktops, and
+   no other window manager can do that (at this time).
+
+   Closing [issue #26](../issues/26) would fix this problem.
 
 1. To obtain "teacher mode" access (a grid view of all student desktops), add the teacher account
    to the `bigbluebutton` group, using a command like this:
