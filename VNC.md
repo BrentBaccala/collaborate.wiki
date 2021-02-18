@@ -6,24 +6,38 @@ that connects to VNC servers, but we don't use the standard
 VNC authentication.  Instead, the Big Blue Button server
 embeds a JSON Web Token (RFC 7519) in the remote desktop
 URL that identifies the Big Blue Button user.
+See [`{jwt}` - why is this needed?`](JWT)
 
 We also need VNC clients running on the server to create the "teacher
 mode" view where you can see all of the student desktops.  There are
-authentication issues there too, because you want the teacher to have
+authentication issues there too, because the teacher needs
 permission to view and work on student desktops.  We also use the same
 feature to screenshare a student or teacher desktop to all of the
-students.  Again, there's an authentication issue - we want to
-only allow other students to view the shared desktop, but we might
-also want to allow all or some of them to work on the desktop.
+students.  There's another authentication issue there.
+In addition to needing permission to view the shared desktop, we also
+need permission to put windows (i.e, the screenshare) onto
+student desktops.
 
-I currently use `socat` to create UNIX domain sockets allow
-teacher in the `bigbluebutton` group to access the student
-VNC connections (which view the desktops), and set permissions on the student's
-`.Xauthority` files to allow the `bigbluebutton` group
-to open windows on the desktops.
+I currently use `tigervnc` to create the student desktops, since it
+supports UNIX domain sockets, which lets us give permission
+to anybody in the `bigbluebutton` group to access other desktops.
+These sockets are created in the `/run/vnc` directory.
 
-I currently use the `ssvnc` viewer and the `tightvnc` server,
-as well as the `noVNC` viewer that is embedded into Big Blue Button.
+We also set permissions on the student's `.Xauthority` files to allow
+the `bigbluebutton` group to open windows on the desktops.
+
+I currently use the `ssvnc` viewer to create the screenshares and
+to "connect" teachers to individual student desktops (i.e, by
+putting a fullscreen ssvnc viewer on the teacher desktop, connected
+to the student desktop).
+
+In short,
+
+1. `noVNC` viewer embedded into Big Blue Button
+1. `tigervnc` server to create the desktops
+1. `ssvnc` viewer to project one desktop onto another
+
+**Reference list of known VNC software**
 
 - **TightVNC**
 
