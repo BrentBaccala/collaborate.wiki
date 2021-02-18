@@ -46,7 +46,7 @@
 
    `wget -O- -q https://raw.githubusercontent.com/BrentBaccala/bbb-install/master/bbb-install.sh | sudo bash -s -- -v bionic-230-dev -r www.freesoft.org -w -s YOUR-SITE-NAME -e YOUR-EMAIL`
 
-   The install script has a help function that explains [its options](bbb-install-help):
+   The install script has a help function that explains [its options](bbb-install-help).
 
    At the end of the install process, you'll currently get a warning message like this:
 
@@ -104,7 +104,8 @@
    You can install both, since they listen on two different URLs.
 
 1. At this point, the remote desktops should be working.  See the usage instructions
-   for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).
+   for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).  You
+   also might want to look at instructions for [sharing a local desktop](Local).
 
 1. Drop me a line at `cosine@freesoft.org`.
 
