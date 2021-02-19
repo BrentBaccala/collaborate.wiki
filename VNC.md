@@ -43,10 +43,6 @@ In short,
 
   Hosted at https://tightvnc.com
 
-- **TigerVNC**
-
-  Has support for a `-pam_service` option
-
 - **Enhanced TightVNC Viewer**
 
   Home page: http://www.karlrunge.com/x11vnc/ssvnc.html
@@ -68,8 +64,9 @@ In short,
 
   Adds direct support for UNIX domain sockets, which would eliminate the need for using `socat` to
   relay UNIX domain connections to TCP sockets, nor would we need to add an access list entry
-  preventing access to the VNC TCP ports.  Only available in the repository for Ubuntu 17+,
-  so if we don't want to install it custom, would require Big Blue Button 2.3 and Ubuntu 18.
+  preventing access to the VNC TCP ports.  Only available in the repository for Ubuntu 17+.
+
+  Has support for a `-pam_service` option
 
 - **noVNC**
 
