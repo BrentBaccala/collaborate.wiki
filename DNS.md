@@ -34,13 +34,8 @@ username and password credentials.
 
 I'll use those credentials to update my DNS record once I know my server's IP address.
 
-To obtain the server's IP address, I used the `pystun` program, which queries a public
-STUN server to find out its current public IP address.  There are several versions
-of this program.  Only the Python 2 version seems to currently work, so I install
-it using these commands:
-
-    sudo apt install python-pip
-    sudo pip install pystun
+To obtain the server's IP address, I'll use a service provided by Amazon that
+returns an instance's current public IP address to a HTTP GET from that instance.
 
 The `ddclient` program will run as a daemon, monitoring the system's IP address
 and updating the DNS records when it changes.  (It might not need to run as
@@ -57,7 +52,7 @@ DNS name, Google's dynamic DNS service, and `pystun`:
     password=XXXXXXXXXX
     server=domains.google.com
     use=cmd
-    cmd=/usr/local/bin/pystun
+    cmd="/usr/bin/wget -qO- http://169.254.169.254/latest/meta-data/public-ipv4"
     ssl=yes
     collaborate.freesoft.org
 
@@ -86,3 +81,21 @@ through the Internet and appear in the answer to my DNS queries:
 
 If both your server instance and your DNS service are through Amazon, you can configure
 your instance with permission to update its own DNS record.
+
+**4. Getting the server's public IP address another way**
+
+Most of the cloud providers provide some way of easily obtaining the instance's public IP address.
+
+However, it might not be that easy.  For example, some of my machines run behind consumer-grade
+routers on residential broadband links.  These routers provide no easy means to obtain
+their public IP addresses.
+
+In this case, to obtain the server's IP address, I used the `pystun` program, which queries a public
+STUN server to find out its current public IP address.  There are several versions
+of this program.  Only the Python 2 version seems to currently work, so I install
+it using these commands:
+
+    sudo apt install python-pip
+    sudo pip install pystun
+
+and use the line `cmd=/usr/local/bin/pystun` in the `ddclient.conf` file.
