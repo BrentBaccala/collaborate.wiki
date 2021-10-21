@@ -108,6 +108,11 @@
 
    `sudo apt install freesoft-gnome-desktop`
 
+1. Since the desktops will appear as a panel within a web page, I also suggest using a lower resolution desktop
+   than the 1900x1200 default in the vnc package, perhaps 800x600:
+
+   `sudo sed -i -E '/^.geometry/s/[0-9]+x[0-9]+/800x600/' /etc/vnc.conf`
+
 1. At this point, the remote desktops should be working.  See the usage instructions
    for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).  You
    also might want to look at instructions for [sharing a local desktop](Local).
