@@ -103,6 +103,11 @@
 
    You can install both, since they listen on two different URLs.
 
+1. You can configure your remote desktops how you'd like.  If you want a GNOME desktop configured
+   to be familiar to Windows users (toolbar on the bottom; an Application menu on the lower left), run:
+
+   `sudo apt install freesoft-gnome-desktop`
+
 1. At this point, the remote desktops should be working.  See the usage instructions
    for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).  You
    also might want to look at instructions for [sharing a local desktop](Local).
