@@ -44,7 +44,7 @@
    
    Download and run bbb-install, something like this:
 
-   `wget -O- -q https://raw.githubusercontent.com/BrentBaccala/bbb-install/master/bbb-install.sh | sudo bash -s -- -v bionic-230-dev -r www.freesoft.org -w -s YOUR-SITE-NAME -e YOUR-EMAIL`
+   `wget -O- -q https://raw.githubusercontent.com/BrentBaccala/bbb-install/master/bbb-install.sh | sudo bash -s -- -v bionic-240 -r www.freesoft.org -w -s YOUR-SITE-NAME -e YOUR-EMAIL`
 
    The install script has a help function that explains [its options](bbb-install-help).
 
