@@ -103,6 +103,16 @@
 
    You can install both, since they listen on two different URLs.
 
+1. You can set a default remote desktop URL in `/etc/bigbluebutton/bbb-html5.yml`, that will appear as a suggestion to the user
+   when they attempt to share a desktop.  For example, something like this is appropriate if you're using `bbb-vnc-collaborate`:
+
+   ```
+   public:
+     remoteDesktop:
+       startLocked: false
+       defaultUrl: wss://collaborate.freesoft.org/vnc
+   ```
+
 1. You can configure your remote desktops how you'd like.  If you want a GNOME desktop configured
    to be familiar to Windows users (toolbar on the bottom; an Application menu on the lower left), run:
 

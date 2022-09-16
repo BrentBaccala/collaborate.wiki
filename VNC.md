@@ -1,12 +1,11 @@
 Many different choices exist for VNC servers and clients.  Both are used as part
 of this system.
 
-We have a built-in Javascript VNC client (noVNC) on Big Blue Button
+We have a built-in Javascript VNC client (noVNC) on BigBlueButton
 that connects to VNC servers, but we don't use the standard
-VNC authentication.  Instead, the Big Blue Button server
-embeds a JSON Web Token (RFC 7519) in the remote desktop
-URL that identifies the Big Blue Button user.
-See [`{jwt}` - why is this needed?`](JWT)
+VNC authentication.  Instead, the BigBlueButton server provides
+a session token
+that identifies the BigBlueButton user.
 
 We also need VNC clients running on the server to create the "teacher
 mode" view where you can see all of the student desktops.  There are
@@ -33,7 +32,7 @@ to the student desktop).
 
 In short,
 
-1. `noVNC` viewer embedded into Big Blue Button
+1. `noVNC` viewer embedded into BigBlueButton
 1. `tigervnc` server to create the desktops
 1. `ssvnc` viewer to project one desktop onto another
 
@@ -70,7 +69,7 @@ In short,
 
 - **noVNC**
 
-  JavaScript VNC client, embedded into Big Blue Button.
+  JavaScript VNC client, embedded into BigBlueButton.
 
   Its current version only supports authentication types 1 (no auth),
   2 (VNC auth), 16 TightVNC (only sub-types NOAUTH and VNCAUTH), and

@@ -2,12 +2,9 @@
 
 1. Usage
 
-   From a Big Blue Button session, "share remote desktop" and use the URL `wss://BBB_SERVER/vnc/{jwt}`.
-   Replace `BBB_SERVER` with the DNS name of your Big Blue Button server,
-   but type the string `{jwt}` into the URL just like it appears - those five characters.
-   No password is required, as the JSON Web Token provides the authentication.
-
-   See [`{jwt}` - why is this needed?`](JWT)
+   From a Big Blue Button session, "share remote desktop" and use the URL `wss://BBB_SERVER/vnc`.
+   Replace `BBB_SERVER` with the DNS name of your BigBlueButton server.
+   No password is required, as the BigBlueButton provides the authentication.
 
 1. Inside the desktops, you may want to run `set-gnome-terminal-fonts`
    to get more convenient control over the display fonts.
@@ -31,13 +28,6 @@
    `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
 
    Add anything you'd like after that.  Or run that python command to see the default config.
-
-1. If you want to change your window manager (GNOME, anyone?), you're out of luck at the moment.
-
-   We use the FVWM window manager to support screensharing between the remote desktops, and
-   no other window manager can do that (at this time).
-
-   Closing [issue #26](../issues/26) would fix this problem.
 
 1. To obtain "teacher mode" access (a grid view of all student desktops), add the teacher account
    to the `bigbluebutton` group, using a command like this:
