@@ -34,6 +34,11 @@ username and password credentials.
 
 I'll use those credentials to update my DNS record once I know my server's IP address.
 
+If you're using hibernation on AWS without an elastic IP address (the AWS language for a fixed IP address),
+set your DNS timeout to 1 minute (the smallest possible value),
+because the server's IP address will change every time it comes out of
+hibernation.
+
 To obtain the server's IP address, I'll use a service provided by Amazon that
 returns an instance's current public IP address to a HTTP GET from that instance.
 
