@@ -9,6 +9,10 @@
    into the 8 GB default, so I often use 10 GB for testing),
    a fairly open security group (more so than the default which only allows ssh).
 
+   If you use Amazon EC2, you may want to enable hibernation, to suspend the server
+   while it's not in use and reduce your bill.  If you do so, hibernation must be selected when
+   the instance is created.
+
    I also run this system successfully on a rack-mount server (12 cores, 96 GB RAM) at my
    home using a broadband Internet link.
 
