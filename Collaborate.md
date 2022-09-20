@@ -37,7 +37,7 @@
    Then hide and restore the teacher's desktop to obtain the grid view.
 
    1. Clicking on a student's desktop brings that desktop full screen and allows interaction with it.
-   1. SHIFT-ALT-Q escapes back to the grid view.  You can also get back to the grid view by
+   1. F8, TAB, ENTER escapes back to the grid view.  You can also get back to the grid view by
       hiding and restoring the teacher's remote desktop.
    1. The right button menu includes a screenshare option that can be used to project any desktop
       (teacher or student) to all of the other desktops.
@@ -46,6 +46,11 @@
       them (if they were deafed in the first place).  This feature can be used to facilitate break-out
       or lab sessions, where the students are working independently and the teacher wishes to speak
       with them individually.
+
+1. You can change the screen geometry from "teacher mode" using the right button menu.  A high resolution
+   display will let you read everything on a grid the student desktops.  If you click on a student desktop,
+   the system will use a scaling VNC viewer with a different escape sequence - click SHIFT-ALT-Q to return
+   to the grid.
 
 1. Cut-and-paste is supported.  Click on the "Enable clipboard" option in the pulldown menu at the upper right.
 
