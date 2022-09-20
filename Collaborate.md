@@ -50,7 +50,7 @@
 1. Cut-and-paste is supported.  Click on the "Enable clipboard" option in the pulldown menu at the upper right.
 
    Chrome works out of the box, but Firefox requires granting permission manually in the `about:config` window.
-   Set these two options `true`:
+   Set these two options `true` (search for `asyncClipboard` to find them easily):
    ```
    dom.events.asyncClipboard.read
    dom.events.testing.asyncClipboard
