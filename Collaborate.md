@@ -1,33 +1,8 @@
 **bbb-vnc-collaborate**
 
-1. Usage
-
-   From a Big Blue Button session, "share remote desktop" and use the URL `wss://BBB_SERVER/vnc`.
+1. From a Big Blue Button session, "share remote desktop" and use the URL `wss://BBB_SERVER/vnc`.
    Replace `BBB_SERVER` with the DNS name of your BigBlueButton server.
    No password is required, as the BigBlueButton provides the authentication.
-
-1. Inside the desktops, you may want to run `set-gnome-terminal-fonts`
-   to get more convenient control over the display fonts.
-
-   You might want to run `xrandr` to set the display geometry.  I like to use `xrandr --fb 1280x768`.
-   Select "Restart FVWM" after this step so that the window manager recognizes the new geometry.
-
-   You might want to set the default display geometry in `/etc/vnc.conf`.
-
-   You might want to set your screen background color using `xsetroot -solid orange`, for example.
-
-   You might want to set a JPEG as your screen background using `display -window root photo.jpg`, for example.
-
-1. If you want to modify your window manager configuration, take a quick look at `/usr/share/fvwm/default-config/config`.
-   That's the default configuration file, and all it does is load the default configuration from
-   the `vnc_collaborate` module.
-
-   So, put your custom configuration into the `.fvwm/config` file under your home directory,
-   and just start that file with the following line:
-
-   `PipeRead 'python3 -m vnc_collaborate print fvwm_config'`
-
-   Add anything you'd like after that.  Or run that python command to see the default config.
 
 1. To obtain "teacher mode" access (a grid view of all student desktops), add the teacher account
    to the `bigbluebutton` group, using a command like this:
@@ -47,8 +22,13 @@
       or lab sessions, where the students are working independently and the teacher wishes to speak
       with them individually.
 
-1. You can change the screen geometry from "teacher mode" using the right button menu.  A high resolution
-   display will let you read everything on a grid the student desktops.  If you click on a student desktop,
+1. You might want to change the default display geometry in `/etc/vnc.conf`.
+
+   The screen geometries can also be changed dynamically.  The student desktops and the teacher grid
+   geometries can all be adjusted.  Use the GNOME desktop to adjust student desktop geometries.
+
+   You can change the screen geometry from "teacher mode" using the right button menu.  A high resolution
+   display will let you read everything on a grid of student desktops.  If you click on a student desktop,
    the system will use a scaling VNC viewer with a different escape sequence - click SHIFT-ALT-Q to return
    to the grid.
 
@@ -60,3 +40,6 @@
    dom.events.asyncClipboard.read
    dom.events.testing.asyncClipboard
    ```
+
+   Cut-and-paste currently doesn't work in teacher mode with the scaling VNC viewer, so if the teacher screen
+   geometry is different from the student desktop geometry, no cut-and-paste.
