@@ -46,3 +46,12 @@
       them (if they were deafed in the first place).  This feature can be used to facilitate break-out
       or lab sessions, where the students are working independently and the teacher wishes to speak
       with them individually.
+
+1. Cut-and-paste is supported.  Click on the "Enable clipboard" option in the pulldown menu at the upper right.
+
+   Chrome works out of the box, but Firefox requires granting permission manually in the `about:config` window.
+   Set these two options `true`:
+   ```
+   dom.events.asyncClipboard.read
+   dom.events.testing.asyncClipboard
+   ```
