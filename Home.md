@@ -1,7 +1,3 @@
 Welcome to the collaborate wiki!
 
-- [Installation](Install)
-
-- [VNC](VNC)
-
-- [The Shared Desktop](Desktop)
+(page links appear to the right)
