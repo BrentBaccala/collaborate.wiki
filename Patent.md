@@ -1,6 +1,7 @@
 **Patent Statement**
 
-The collaborate video conferencing system is covered by U.S. Patent 11,669,350.
+The collaborate video conferencing system is covered by U.S. Patent 11,669,350,
+of which I am both the applicant and the inventor, as well as the current assignee.
 
 Collaborate is licensed under an open patent license.
 
