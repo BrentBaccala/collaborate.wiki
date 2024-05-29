@@ -67,8 +67,9 @@ Set the AWS_PROFILE environment variable to the profile name.
 I wouldn't recommend running this command on the instance itself, because AWS
 credentials should generally be held locally, for security purposes.
 
-Running install-lambda.py will whirl around for a while, build the whole
-lambda function, install it on AWS along with a policy that gives it
+Running 'make' will whirl around for a while, build the whole
+lambda package (the function plus all its python dependencies),
+install it on AWS along with a policy that gives it
 permission to start any instance, map it to an AWS-generated API gateway with a long URL,
 and record the resulting URL in a sqlite3 database ../bbb-auth.sqlite
 
@@ -77,6 +78,8 @@ presence of the ../bbb-auth.sqlite file and create appropriate web links.
 Just be sure to use the '-n' option to specify the server's nickname,
 and the '-m' option since only moderators can bring an instance out of hibernation.
 
-If you logged out after install bbb-aws-hibernate, the instance has surely hibernated
-by now, so go ahead and use your new AWS lambda link.
+If you logged out completely (ssh and web)
+after install bbb-aws-hibernate, the instance has surely hibernated
+by now (I think it poll itself every 60 seconds), so go ahead and use your new AWS lambda link
+to log back in.
 
