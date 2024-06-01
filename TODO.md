@@ -12,6 +12,15 @@
    - [ ] stress test (70 students in a class; 140 vnc X displays)
    - [ ] test on AWS
    - [ ] split remote desktops onto a separate server
+      - currently remote desktop server authenticates to a single BigBlueButton server (localhost)
+      - need to slightly modify BigBlueButton nginx config to make the authentication service visible to other hosts
+      - need to provide a list of BigBlueButton servers authorized to use a particular collaborate server
+      - need to provide the shared secrets of those servers so we can make API calls (get usernames; get meetings)
+   - [ ] better separate out the choice of UNIX usernames - could BBB add something to its user information
+         that we passed on from bbb-auth-jwt?  (so you can change your BBB name at will, but your username is fixed)
+   - [ ] pass an option string from the websocket proxy to the student-mode/teacher-mode scripts,
+         then we can request things like wss://example.org/vnc?disable-screen-share, although
+         a malicious client could alter that option string from what was set by the presenter at the start of the share
    - [ ] lose dependency on old bigbluebutton build environment
    - [✗] live stream?  how?  from a VM running the software, or perhaps directly from vnc.  resolution?
      probably use obs with its vnc plugin.  resolution?  youtube can do 4K
