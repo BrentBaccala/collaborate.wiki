@@ -87,6 +87,11 @@ through the Internet and appear in the answer to my DNS queries:
 If both your server instance and your DNS service are through Amazon, you can configure
 your instance with permission to update its own DNS record.
 
+To do this, I used `ddclient` with the `nsupdate-aws` package (in the freesoft.org repository; source code in my NPDC respository),
+which installs a shell script that mimics the `nsupdate` program, using the AWS command line client to actually
+set the DNS record.  Use the associated `create-DNS-updater` and `UpdateSpecificDNSRecordPolicy.json` files
+in the NPDC repository to create the AWS access key required by `nsupdate-aws`.
+
 **4. Getting the server's public IP address another way**
 
 Most of the cloud providers provide some way of easily obtaining the instance's public IP address.
