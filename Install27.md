@@ -1,5 +1,4 @@
-**How to install this package**
-**Version 2.7**
+**How to install this package: Version 2.7**
 
 1. Installation requirements
 
