@@ -1,5 +1,7 @@
 **How to install this package**
 
+See [here](Install27) for install instructions for version 2.7, which runs on Ubuntu 20 and is currently a pre-release.
+
 1. Installation requirements
 
    Ubuntu 18 is the only supported operating system.
