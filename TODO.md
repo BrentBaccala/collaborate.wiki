@@ -44,3 +44,7 @@
    - [ ] ability to easily select a view-only grid mode
    - [ ] ability to put a teacher grid desktop into the grid
    - [ ] let students run their own meetings - greenlight?
+   - [ ] overall improvement in vnc proxy handling
+      - we don't really need a full extra X display just to do screensharing, or even the grid, do we?
+      - at least improve the vnc viewer so that it stays running in background rendering at a certain size
+        and can be easily attached to a grid or a screenshare
