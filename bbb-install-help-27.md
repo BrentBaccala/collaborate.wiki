@@ -1,4 +1,3 @@
-   
    Script for installing a BigBlueButton 2.7 server in under 30 minutes. It also supports upgrading a BigBlueButton server to version 2.7 (from version 2.6.0+ or an earlier 2.7.x version)
    
    This script also checks if your server supports https://docs.bigbluebutton.org/administration/install/#minimum-server-requirements
