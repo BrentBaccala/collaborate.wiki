@@ -1,38 +1,36 @@
-    Script for installing a BigBlueButton 2.2 (or later) server in under 30 minutes.
-
-    This script also supports installation of a coturn (TURN) server on a separate server.
+    Script for installing a BigBlueButton 3.0 server in under 30 minutes.
 
     USAGE:
-        wget -qO- https://ubuntu.bigbluebutton.org/bbb-install.sh | bash -s -- [OPTIONS]
+        wget -qO- https://raw.githubusercontent.com/bigbluebutton/bbb-install/v3.0.x-release/bbb-install.sh | bash -s -- [OPTIONS]
 
     OPTIONS (install BigBlueButton):
 
-      -v <version>           Install given version of BigBlueButton (e.g. 'xenial-22') (required)
+      -v <version>           Install given version of BigBlueButton (e.g. 'jammy-300') (required)
 
       -s <hostname>          Configure server with <hostname>
       -e <email>             Email for Let's Encrypt certbot
 
-      -x                     Use Let's Encrypt certbot with manual dns challenges
+      -x                     Use Let's Encrypt certbot with manual DNS challenges
 
-      -a                     Install BBB API demos
-      -g                     Install Greenlight
-      -c <hostname>:<secret> Configure with coturn server at <hostname> using <secret>
+      -g                     Install Greenlight version 3
+      -k                     Install Keycloak version 20
 
-      -m <link_path>         Create a Symbolic link from /var/bigbluebutton to <link_path> 
+      -t <key>:<secret>      Install BigBlueButton LTI framework tools and add/update LTI consumer credentials <key>:<secret>
 
-      -p <host>              Use apt-get proxy at <host>
-      -r <host>              Use alternative apt repository (such as https://packages-eu.bigbluebutton.org)
+      -c <hostname>:<secret> Configure with external coturn server at <hostname> using <secret> (instead of built-in TURN server)
 
-      -d                     Skip SSL certificates request (use provided certificates from mounted volume)
+      -m <link_path>         Create a Symbolic link from /var/bigbluebutton to <link_path>
+
+      -p <host>[:<port>]     Use apt-get proxy at <host> (default port 3142)
+      -r <host>              Use alternative apt repository (such as packages-eu.bigbluebutton.org)
+
+      -d                     Skip SSL certificates request (use provided certificates from mounted volume) in /local/certs/
       -w                     Install UFW firewall (recommended)
 
-      -X                     Debugging (set bash -x flag to print each command as its executed)
+      -j                     Allows the installation of BigBlueButton to proceed even if not all requirements [for production use] are met.
+      -i                     Allows the installation of BigBlueButton to proceed even if Apache webserver is installed.
+
       -h                     Print help
-
-    OPTIONS (install coturn only):
-
-      -c <hostname>:<secret> Setup a coturn server with <hostname> and <secret> (required)
-      -e <email>             Configure email for Let's Encrypt certbot (required)
 
     OPTIONS (install Let's Encrypt certificate only):
 
@@ -41,19 +39,19 @@
       -l                     Only install Let's Encrypt certificate (not BigBlueButton)
       -x                     Use Let's Encrypt certbot with manual dns challenges (optional)
 
+    OPTIONS (install Greenlight only):
+
+      -g                     Install Greenlight version 3 (required)
+      -k                     Install Keycloak version 20 (optional)
+
 
     EXAMPLES:
 
     Sample options for setup a BigBlueButton server
 
-        -v xenial-22
-        -v xenial-22 -s bbb.example.com -e info@example.com
-        -v xenial-22 -s bbb.example.com -e info@example.com -g
-        -v xenial-22 -s bbb.example.com -e info@example.com -g -c turn.example.com:1234324
-
-    Sample options for setup of a coturn server (on a different server)
-
-        -c turn.example.com:1234324 -e info@example.com
+        -v jammy-300
+        -v jammy-300 -s bbb.example.com -e info@example.com
+        -v jammy-300 -s bbb.example.com -e info@example.com -g
 
     SUPPORT:
         Community: https://bigbluebutton.org/support
