@@ -67,15 +67,9 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
    `sudo apt install bbb-plugin-remote-desktop`
 
-   This installs the plugin to `/var/www/bigbluebutton-default/assets/plugins/remote-desktop/`.
+   This installs the plugin to `/var/www/bigbluebutton-default/assets/plugins/remote-desktop/` and automatically registers it in `/etc/bigbluebutton/bbb-web.properties`.
 
-   The plugin needs to be registered with the BigBlueButton web application.  Add the following to `/etc/bigbluebutton/bbb-web.properties` (replacing YOUR-SITE-NAME with your server's hostname):
-
-   ```
-   pluginManifests=[{"url":"https://YOUR-SITE-NAME/plugins/remote-desktop/manifest.json"}]
-   ```
-
-   Then restart BigBlueButton:
+   Restart BigBlueButton to pick up the change:
 
    `sudo bbb-conf --restart`
 
