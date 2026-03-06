@@ -135,6 +135,8 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
    Replace `YOUR-SITE-NAME` with your server's hostname.
 
+   Note: if `bbb-html5.yml` already has a `public:` key, add the `remoteDesktop:` block indented under the existing `public:` key rather than creating a duplicate.
+
 1. You can configure your remote desktops how you'd like.  If you want a GNOME desktop configured
    to be familiar to Windows users (toolbar on the bottom; an Application menu on the lower left), run:
 
@@ -144,7 +146,7 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
    than the 1920x1200 default, perhaps 800x600:
 
    ```
-   sudo sed -i 's/.*\$geometry.*/\$geometry = "800x600";/' /etc/tigervnc/vncserver-config-defaults
+   echo '$geometry = "800x600";' | sudo tee -a /etc/tigervnc/vncserver-config-defaults
    ```
 
 1. At this point, the remote desktops should be working.  See the usage instructions
