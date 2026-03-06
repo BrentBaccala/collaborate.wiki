@@ -129,10 +129,10 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
    `sudo apt install freesoft-gnome-desktop`
 
 1. Since the desktops will appear as a panel within a web page, I also suggest using a lower resolution desktop
-   than the 1900x1200 default, perhaps 800x600:
+   than the 1920x1200 default, perhaps 800x600:
 
    ```
-   echo '$geometry = "800x600";' | sudo tee /etc/tigervnc/vncserver-config-defaults
+   sudo sed -i 's/.*\$geometry.*/\$geometry = "800x600";/' /etc/tigervnc/vncserver-config-defaults
    ```
 
 1. At this point, the remote desktops should be working.  See the usage instructions
