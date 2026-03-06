@@ -118,6 +118,7 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
    ```
    public:
      remoteDesktop:
+       startLocked: false
        defaultUrl: wss://YOUR-SITE-NAME/vnc
    ```
 
