@@ -113,6 +113,17 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
       *At this time, UNIX only*
 
+   1. `sudo apt install bbb-wss-proxy`
+
+      This is a simple proxy that allows connections to existing VNC servers
+      without giving out UNIX user accounts.
+
+      *Everybody shares a single desktop, but the teacher can control who can work on it and who can only view it.*
+
+      *Works with any VNC server*
+
+   You can install both, since they listen on two different URLs.
+
 1. You can set a default remote desktop URL in `/etc/bigbluebutton/bbb-html5.yml`, that will appear as a suggestion to the user when they attempt to share a desktop.  For example, something like this is appropriate if you're using `bbb-vnc-collaborate`:
 
    ```
@@ -137,7 +148,7 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
    ```
 
 1. At this point, the remote desktops should be working.  See the usage instructions
-   for [bbb-vnc-collaborate](Collaborate).  You
+   for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).  You
    also might want to look at instructions for [sharing a local desktop](Local).
 
 1. Drop me a line at `cosine@freesoft.org`.
