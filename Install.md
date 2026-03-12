@@ -124,18 +124,20 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
    You can install both, since they listen on two different URLs.
 
-1. You can set a default remote desktop URL in `/etc/bigbluebutton/bbb-html5.yml`, that will appear as a suggestion to the user when they attempt to share a desktop.  For example, something like this is appropriate if you're using `bbb-vnc-collaborate`:
+1. You can set a default remote desktop URL in `/etc/bigbluebutton/bbb-html5.yml`, that will appear as a suggestion to the user when they attempt to share a desktop.  Add a `settings:` block under the RemoteDesktop plugin entry.  For example, something like this is appropriate if you're using `bbb-vnc-collaborate`:
 
    ```
    public:
-     remoteDesktop:
-       startLocked: false
-       defaultUrl: wss://YOUR-SITE-NAME/vnc
+     plugins:
+       - name: RemoteDesktop
+         settings:
+           startLocked: false
+           remoteDesktopUrl: wss://YOUR-SITE-NAME/vnc
    ```
 
    Replace `YOUR-SITE-NAME` with your server's hostname.
 
-   Note: if `bbb-html5.yml` already has a `public:` key, add the `remoteDesktop:` block indented under the existing `public:` key rather than creating a duplicate.
+   Note: if `bbb-html5.yml` already has a `public:` and `plugins:` section with the RemoteDesktop plugin listed, add the `settings:` block under the existing entry rather than creating a duplicate.
 
 1. You can configure your remote desktops how you'd like.  If you want a GNOME desktop configured
    to be familiar to Windows users (toolbar on the bottom; an Application menu on the lower left), run:
