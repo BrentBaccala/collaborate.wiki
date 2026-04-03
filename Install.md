@@ -153,6 +153,7 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
 1. At this point, the remote desktops should be working.  See the usage instructions
    for [bbb-vnc-collaborate](Collaborate) and/or [bbb-wss-proxy](Proxy).  You
-   also might want to look at instructions for [sharing a local desktop](Local).
+   also might want to look at instructions for [sharing a local desktop](Local)
+   or [displaying desktops from a remote server](Remote-Desktops).
 
 1. Drop me a line at `cosine@freesoft.org`.
