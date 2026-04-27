@@ -4,6 +4,8 @@ You can display VNC desktops from a remote server (Server B) in the grid view of
 
 This uses SSH tunnels to forward VNC UNIX sockets from Server B into `/run/vnc/` on Server A, where `teacher_desktop` picks them up automatically.
 
+For Windows desktops in the grid, see [Windows-Desktops](Windows-Desktops) instead.
+
 ## Packages
 
 Two new packages support this feature:
