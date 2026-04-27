@@ -30,11 +30,16 @@ For VNC desktops served from another *Linux* server, see [Remote-Desktops](Remot
    PW='<windows-password>'
    WxH=$(xrandr | grep '*' | awk '{print $1}')
 
-   exec xfreerdp /v:$HOST /u:$USER /p:"$PW" /size:"$WxH" /cert:ignore
+   while true; do
+       xfreerdp /v:$HOST /u:$USER /p:"$PW" /size:"$WxH" /cert:ignore
+       sleep 5
+   done
    ```
 
    Make sure the file is owned by the student user and executable
    (`chmod +x ~<STUDENT>/.xsession`).
+
+   The `while` loop keeps the X session alive across RDP disconnects.  Without it, `xfreerdp` would exit on disconnect (e.g. after an AWS hibernate/wake cycle), the X session would end, and the desktop would vanish from the grid.  With the loop, the desktop stays in the grid and `xfreerdp` reconnects automatically.  By default Windows preserves the user's session across RDP disconnects, so any open applications are still there after reconnection.
 
 The Windows desktop will appear in the grid the next time the student's VNC session is opened.
 
