@@ -53,6 +53,8 @@ Two new packages support this feature:
    sudo useradd -m -s /bin/bash tunneluser
    ```
 
+   Any local account works as `LOCAL_USER` — a dedicated `tunneluser` is one convenient pattern when you're running many tunnels, but you can equally reuse an existing local account (for example, one whose name matches `REMOTE_USER`).  The only requirement is that the account has ssh-key access to the remote user.
+
 1. Set up SSH key authentication.  Generate a key for the tunnel user and copy it to the remote user on Server B:
 
    ```
