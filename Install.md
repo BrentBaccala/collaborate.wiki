@@ -139,6 +139,8 @@ See [here](Install27) for install instructions for version 2.7 (Ubuntu 20), and 
 
    Note: if `bbb-html5.yml` already has a `public:` and `plugins:` section with the RemoteDesktop plugin listed, add the `settings:` block under the existing entry rather than creating a duplicate.
 
+   After editing `bbb-html5.yml`, restart the service that reads it: `sudo systemctl restart bbb-apps-akka` (or `sudo bbb-conf --restart`).  The file is loaded when the service starts, so a browser reload or joining a new meeting will **not** pick up the change on its own.
+
 1. You can configure your remote desktops how you'd like.  If you want a GNOME desktop configured
    to be familiar to Windows users (toolbar on the bottom; an Application menu on the lower left), run:
 

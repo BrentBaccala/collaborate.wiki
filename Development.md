@@ -8,6 +8,10 @@ but it's not.
 
 The `python3-vnc-collaborate` dpkg is built from the main directory of the `collaborate` repository.
 
+`bbb-wss-proxy` and `bbb-plugin-remote-desktop` are built together as two binary packages from
+the `bbb-plugin-remote-desktop` submodule via `dpkg-buildpackage`.  The former standalone FPM
+`bbb-wss-proxy` packaging has been retired; `bbb-wss-proxy` is no longer built independently.
+
 It contains all of the Python dependencies, listed out in setup.py as Python package names.  It
 needs the packages to be *actually installed* on the build system in order for them to
 be properly listed in the dpkg package dependencies.
