@@ -4,11 +4,11 @@
    - [ ] GUI chat (a chat GUI in the remote desktop)
    - [ ] GUI shared notes (a shared notes GUI in the remote desktop)
    - [ ] sharing permissions (let students grant share permissions to other students)
-   - [ ] button to grid (add a big blue button that switches to grid view)
+   ✓ button to grid (added the grid button that switches to grid view)
    ✓ dual/tri monitors (do this with a paginated grid)
    - [ ] project to subset of screens (the monitors used to display the grid to the entire room)
    - [ ] ability for a student to remove themselves from the public grid (not instructor grid)
-   - [ ] escape sequences (can we grab ESC key?)
+   ✓ escape sequences — superseded by the grid button (no keyboard escape needed)
    - [ ] stress test (70 students in a class; 140 vnc X displays)
    - [ ] test on AWS
    - [ ] split remote desktops onto a separate server

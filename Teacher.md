@@ -6,7 +6,7 @@ the user gets "teacher mode", a Hollywood Squares-type grid view
 showing all desktops on the system.
 
 Once in "Teacher Mode", you can click on any student desktop to connect
-to that student desktop.  Press "ALT-SHIFT-Q" to disconnect and return
+to that student desktop.  Click the grid button to disconnect and return
 to teacher mode.
 
 Right-clicking while in "Teacher Mode" pulls up a menu.
