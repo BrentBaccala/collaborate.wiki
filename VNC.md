@@ -36,6 +36,57 @@ In short,
 1. `tigervnc` server to create the desktops
 1. `ssvnc` viewer to project one desktop onto another
 
+## The `tigervncserver` wrapper (a vendored fork)
+
+The `tigervnc` servers above are **not** started with the stock
+`/usr/bin/tigervncserver`.  We ship a vendored, forked copy of the older
+TigerVNC/Debian `vncserver` perl wrapper at
+`vnc_collaborate/tigervncserver.pl`, installed as package data of
+`python3-vnc-collaborate` and invoked as
+`python3 -m vnc_collaborate tigervncserver`.
+
+It is used in **two** places, both from `vnc_collaborate/websockify.py`:
+
+- **Per-connection overlays** — a fresh Xvnc launched by `socat` on each
+  browser websocket, running `student_desktop` or `teacher_desktop` as its
+  xstartup.  These speak the RFB protocol over **stdin/stdout** (`-inetd`).
+- **Persistent desktops** — the long-lived Xvnc that runs the user's GNOME
+  session on `/run/vnc/USER`, started via `machinectl shell USER@.host`
+  (which gives GNOME a proper logind session) with `-rfbunixpath`.
+
+We fork the wrapper because the stock script assumes a TCP-listening Xvnc:
+it waits for a 5900+n port to come up and probes that range for
+availability.  Our servers listen only on **UNIX domain sockets** (or on
+stdio in `-inetd` mode — see [Development](Development)), so those
+waits/probes had to be removed, and a `-quiet` mode was needed so the
+script's normal chatter doesn't corrupt the RFB stream on stdin.  The
+modern 2021+ `/usr/bin/tigervncserver` rewrite still has the
+`-rfbunixpath`-vs-TCP-wait bug, which is why we keep our own copy.
+
+**The authoritative list of local modifications lives in the source, not
+here** — see the `LOCAL MODIFICATIONS` block at the top of
+`vnc_collaborate/tigervncserver.pl`, and `git log --
+vnc_collaborate/tigervncserver.pl` for the full rationale and diffs.  In
+summary, the fork:
+
+- runs Xvnc in `-inetd` mode without waiting for a TCP socket, and adds a
+  `-quiet` switch so startup messages don't corrupt RFB-over-stdin;
+- skips the TCP-port availability probes (5900+n), since we use UNIX sockets;
+- doesn't wait for a TCP listen port when `-rfbunixpath` is given (the stock
+  wrapper's failure to do this is the reason we fork);
+- works around `xauth` resetting `.Xauthority` permissions, so the
+  `bigbluebutton` group can still open windows on student desktops;
+- drops `vncconfig` from the default xstartup, and the removed `-rfbwait`
+  option (gone in tigervnc 1.12+);
+- allows X display numbers 100–199 (hosts with 50+ virtual desktops);
+- adds a no-argument **`-blank-name`** option that forces an empty RFB
+  desktop name.  This is passed on the **overlay** spawn only, to stop the
+  moderator user-list "which desktop are you viewing" label from briefly
+  flashing tigervncserver's default name (`HOST:display (user)`) each time a
+  user connects.  A no-argument flag is required because the overlay command
+  is word-split by `socat`'s `EXEC:` address, which cannot carry an empty
+  `-name ""` token.
+
 **Reference list of known VNC software**
 
 - **TightVNC**
