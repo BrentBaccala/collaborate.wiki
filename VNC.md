@@ -112,11 +112,18 @@ summary, the fork:
 
 - **TigerVNC**
 
-  Adds direct support for UNIX domain sockets, which would eliminate the need for using `socat` to
-  relay UNIX domain connections to TCP sockets, nor would we need to add an access list entry
-  preventing access to the VNC TCP ports.  Only available in the repository for Ubuntu 17+.
+  What we now use for all of the desktops (see above), via a vendored fork of
+  its `vncserver` wrapper.  It supports UNIX domain sockets directly
+  (`-rfbunixpath`), so the persistent desktops listen only on `/run/vnc/USER`
+  with no TCP port, and we don't need an access-list entry to keep clients off
+  the VNC TCP ports.
 
-  Has support for a `-pam_service` option
+  It does **not** remove the need for `socat`, though: `websockify` can't drive
+  a program over a pipe (inetd-style), so `socat` still bridges each browser
+  websocket's UNIX socket to the per-connection Xvnc's stdin/stdout.
+
+  Has support for a `-pam_service` option (unused — we authenticate with the
+  BigBlueButton session token, not PAM).
 
 - **noVNC**
 
